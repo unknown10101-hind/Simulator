@@ -1,0 +1,582 @@
+[gd_scene format=3 uid="uid://diilt7ptj66ht"]
+
+[ext_resource type="Script" uid="uid://cvqytux7seql2" path="res://Script/toll_pc_ui.gd" id="1_ug6g4"]
+[ext_resource type="Texture2D" uid="uid://duq3gmqladx6v" path="res://Scenes/TollPc/PC_UI/PC_Wallpaper.jpg" id="2_537n5"]
+[ext_resource type="Texture2D" uid="uid://cq8xv0wdo5nb4" path="res://Scenes/TollPc/PC_UI/This_Pc.png" id="3_utbdn"]
+[ext_resource type="Texture2D" uid="uid://b3hvequ4s2xqx" path="res://Scenes/TollPc/PC_UI/RecycleBinIcon.png" id="4_5ih8u"]
+[ext_resource type="Texture2D" uid="uid://ddkj75bqiom8o" path="res://Scenes/TollPc/PC_UI/Employee_Icon.png" id="5_pf5bm"]
+[ext_resource type="Texture2D" uid="uid://dl334x6am8apg" path="res://Scenes/TollPc/PC_UI/Toll_Icon.png" id="6_irapj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j0ccd"]
+bg_color = Color(0.25929368, 0.25929374, 0.2592936, 1)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5hkiq"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvm4r"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3f7wr"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q3dfr"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkkrg"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6qvh7"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg81e"]
+bg_color = Color(0.8634047, 0.00026151843, 0.0001422745, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_utbdn"]
+bg_color = Color(0.3328807, 0.33288068, 0.33288068, 1)
+border_width_left = 10
+border_width_right = 10
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ih8u"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mt7af"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="Node3D" type="Control" unique_id=1735847137 node_paths=PackedStringArray("vehicleType", "vehicleNumber", "amount")]
+physics_interpolation_mode = 0
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_ug6g4")
+vehicleType = NodePath("Panel/FirstScreen/VBoxContainer/HBoxContainer2/Right_Side/Vehicle Type")
+vehicleNumber = NodePath("Panel/FirstScreen/VBoxContainer/HBoxContainer2/Right_Side/Vehicle Number")
+amount = NodePath("Panel/FirstScreen/VBoxContainer/HBoxContainer3/Amount")
+
+[node name="Panel" type="Panel" parent="." unique_id=287505371]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j0ccd")
+
+[node name="FirstScreen" type="MarginContainer" parent="Panel" unique_id=1191664413]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/FirstScreen" unique_id=1020403449]
+layout_mode = 2
+
+[node name="Header" type="VBoxContainer" parent="Panel/FirstScreen/VBoxContainer" unique_id=683665865]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.75
+
+[node name="Main_label" type="Label" parent="Panel/FirstScreen/VBoxContainer/Header" unique_id=797907084]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "TOLL PLAZA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sub_Lanel" type="Label" parent="Panel/FirstScreen/VBoxContainer/Header" unique_id=1978737149]
+layout_mode = 2
+text = "VEHICLE PAYMENT RECEIPT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line" type="Panel" parent="Panel/FirstScreen/VBoxContainer" unique_id=668323194]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.01
+theme_override_styles/panel = SubResource("StyleBoxFlat_5hkiq")
+
+[node name="ReceiptInfo" type="HBoxContainer" parent="Panel/FirstScreen/VBoxContainer" unique_id=1075100085]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Left_Side" type="VBoxContainer" parent="Panel/FirstScreen/VBoxContainer/ReceiptInfo" unique_id=1443054802]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ReceiptNo" type="Label" parent="Panel/FirstScreen/VBoxContainer/ReceiptInfo/Left_Side" unique_id=1266813852]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Receipt No."
+
+[node name="Date&Time" type="Label" parent="Panel/FirstScreen/VBoxContainer/ReceiptInfo/Left_Side" unique_id=2118825408]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Date & Time"
+
+[node name="Right_Side" type="VBoxContainer" parent="Panel/FirstScreen/VBoxContainer/ReceiptInfo" unique_id=1246384514]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ReceiptNo" type="Label" parent="Panel/FirstScreen/VBoxContainer/ReceiptInfo/Right_Side" unique_id=799365400]
+layout_mode = 2
+size_flags_vertical = 6
+text = "TOL-000125"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Date&Time" type="Label" parent="Panel/FirstScreen/VBoxContainer/ReceiptInfo/Right_Side" unique_id=1040911514]
+layout_mode = 2
+size_flags_vertical = 6
+text = "30-10-2026"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Line2" type="Panel" parent="Panel/FirstScreen/VBoxContainer" unique_id=1980483184]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.01
+theme_override_styles/panel = SubResource("StyleBoxFlat_5hkiq")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/FirstScreen/VBoxContainer" unique_id=1330764821]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="Left_Side" type="VBoxContainer" parent="Panel/FirstScreen/VBoxContainer/HBoxContainer2" unique_id=123367046]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Vehicle Type" type="Label" parent="Panel/FirstScreen/VBoxContainer/HBoxContainer2/Left_Side" unique_id=1523352526]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Vehicle Type"
+vertical_alignment = 1
+
+[node name="Vehicle Number" type="Label" parent="Panel/FirstScreen/VBoxContainer/HBoxContainer2/Left_Side" unique_id=1106708201]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Vehicle Number"
+vertical_alignment = 1
+
+[node name="Payment Method" type="Label" parent="Panel/FirstScreen/VBoxContainer/HBoxContainer2/Left_Side" unique_id=492688315]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Payment Method"
+vertical_alignment = 1
+
+[node name="Right_Side" type="VBoxContainer" parent="Panel/FirstScreen/VBoxContainer/HBoxContainer2" unique_id=1410984734]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Vehicle Type" type="Label" parent="Panel/FirstScreen/VBoxContainer/HBoxContainer2/Right_Side" unique_id=1869161740]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Receipt No."
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Vehicle Number" type="Label" parent="Panel/FirstScreen/VBoxContainer/HBoxContainer2/Right_Side" unique_id=1150089523]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Date & Time"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Payment Method" type="Label" parent="Panel/FirstScreen/VBoxContainer/HBoxContainer2/Right_Side" unique_id=1168302592]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Date & Time"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Line3" type="Panel" parent="Panel/FirstScreen/VBoxContainer" unique_id=1808523916]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.01
+theme_override_styles/panel = SubResource("StyleBoxFlat_5hkiq")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Panel/FirstScreen/VBoxContainer" unique_id=1803607624]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="TotalText" type="Label" parent="Panel/FirstScreen/VBoxContainer/HBoxContainer3" unique_id=1457977894]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Total Amount"
+vertical_alignment = 1
+
+[node name="Amount" type="Label" parent="Panel/FirstScreen/VBoxContainer/HBoxContainer3" unique_id=286541707]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "₹250.00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Line4" type="Panel" parent="Panel/FirstScreen/VBoxContainer" unique_id=608165707]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.01
+theme_override_styles/panel = SubResource("StyleBoxFlat_5hkiq")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Panel/FirstScreen/VBoxContainer" unique_id=1237212252]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/FirstScreen/VBoxContainer/HBoxContainer4" unique_id=1955523809]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 900
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="Button" type="Button" parent="Panel/FirstScreen/VBoxContainer/HBoxContainer4/MarginContainer" unique_id=516243972]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Pay
+"
+
+[node name="SecondScreen" type="MarginContainer" parent="Panel" unique_id=1455607325]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 20
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/SecondScreen" unique_id=673714202]
+layout_mode = 2
+
+[node name="Header" type="VBoxContainer" parent="Panel/SecondScreen/VBoxContainer" unique_id=535151381]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.75
+
+[node name="Main_label" type="Label" parent="Panel/SecondScreen/VBoxContainer/Header" unique_id=1267668145]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "TOLL PLAZA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sub_Lanel" type="Label" parent="Panel/SecondScreen/VBoxContainer/Header" unique_id=1716755182]
+layout_mode = 2
+text = "Gate opening"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Line" type="Panel" parent="Panel/SecondScreen/VBoxContainer" unique_id=1444433723]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.01
+theme_override_styles/panel = SubResource("StyleBoxFlat_5hkiq")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/SecondScreen/VBoxContainer" unique_id=979533201]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.75
+
+[node name="ThankYouMessage" type="VBoxContainer" parent="Panel/SecondScreen/VBoxContainer/MarginContainer" unique_id=223255735]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 4.5
+
+[node name="Label" type="Label" parent="Panel/SecondScreen/VBoxContainer/MarginContainer/ThankYouMessage" unique_id=1118503478]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 50
+text = "gate is opening"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="HomePage" type="Control" parent="." unique_id=1068000066]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HomePage" unique_id=952095270]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="PC_BG" type="TextureRect" parent="HomePage/VBoxContainer" unique_id=506807140]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2_537n5")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HomePage/VBoxContainer/PC_BG" unique_id=741129766]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HomePage/VBoxContainer/PC_BG/MarginContainer" unique_id=1501375489]
+layout_mode = 2
+
+[node name="IconEontainer" type="VBoxContainer" parent="HomePage/VBoxContainer/PC_BG/MarginContainer/HBoxContainer" unique_id=532494032]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.05
+offset_transform_enabled = true
+
+[node name="PC_Btn" type="Button" parent="HomePage/VBoxContainer/PC_BG/MarginContainer/HBoxContainer/IconEontainer" unique_id=903190662]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.07
+theme_override_styles/normal = SubResource("StyleBoxFlat_uvm4r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3f7wr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q3dfr")
+icon = ExtResource("3_utbdn")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Text_Label_1" type="Label" parent="HomePage/VBoxContainer/PC_BG/MarginContainer/HBoxContainer/IconEontainer" unique_id=1389381556]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "This Pc
+"
+horizontal_alignment = 1
+
+[node name="Recycle_Btn" type="Button" parent="HomePage/VBoxContainer/PC_BG/MarginContainer/HBoxContainer/IconEontainer" unique_id=56002884]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.07
+theme_override_styles/normal = SubResource("StyleBoxFlat_uvm4r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3f7wr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q3dfr")
+icon = ExtResource("4_5ih8u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Text_Label_2" type="Label" parent="HomePage/VBoxContainer/PC_BG/MarginContainer/HBoxContainer/IconEontainer" unique_id=248774525]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Recycle Bin
+"
+horizontal_alignment = 1
+
+[node name="Employee_Btn" type="Button" parent="HomePage/VBoxContainer/PC_BG/MarginContainer/HBoxContainer/IconEontainer" unique_id=1517253141]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.07
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.4, 1.4)
+theme_override_styles/normal = SubResource("StyleBoxFlat_uvm4r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3f7wr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q3dfr")
+icon = ExtResource("5_pf5bm")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Text_Label_3" type="Label" parent="HomePage/VBoxContainer/PC_BG/MarginContainer/HBoxContainer/IconEontainer" unique_id=371415582]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Employee Manager
+"
+horizontal_alignment = 1
+
+[node name="Toll_Btn" type="Button" parent="HomePage/VBoxContainer/PC_BG/MarginContainer/HBoxContainer/IconEontainer" unique_id=640979938]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.07
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.4, 1.4)
+theme_override_styles/normal = SubResource("StyleBoxFlat_uvm4r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3f7wr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q3dfr")
+icon = ExtResource("6_irapj")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Text_Label_4" type="Label" parent="HomePage/VBoxContainer/PC_BG/MarginContainer/HBoxContainer/IconEontainer" unique_id=921908647]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Toll Manager
+"
+horizontal_alignment = 1
+
+[node name="EmptyLabel" type="Label" parent="HomePage/VBoxContainer/PC_BG/MarginContainer/HBoxContainer/IconEontainer" unique_id=1367719851]
+layout_mode = 2
+text = "
+
+
+
+
+
+
+
+"
+
+[node name="EmptyContainer" type="VBoxContainer" parent="HomePage/VBoxContainer/PC_BG/MarginContainer/HBoxContainer" unique_id=620836230]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Botton_Panel" type="Panel" parent="HomePage/VBoxContainer" unique_id=479528781]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.1
+theme_override_styles/panel = SubResource("StyleBoxFlat_jkkrg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HomePage/VBoxContainer/Botton_Panel" unique_id=466818970]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EmployManager" type="Control" parent="." unique_id=344946836]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EmployManager" unique_id=1748215161]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="TopPanel" type="Panel" parent="EmployManager/VBoxContainer" unique_id=535063122]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.11
+theme_override_styles/panel = SubResource("StyleBoxFlat_6qvh7")
+
+[node name="Button" type="Button" parent="EmployManager/VBoxContainer/TopPanel" unique_id=2073123554]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 20.0
+offset_top = -15.5
+offset_right = 94.99997
+offset_bottom = 19.5
+grow_vertical = 2
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_bg81e")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bg81e")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bg81e")
+text = "Back"
+
+[node name="MiddlePanel" type="Panel" parent="EmployManager/VBoxContainer" unique_id=2074461361]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_utbdn")
+
+[node name="Label" type="Label" parent="EmployManager/VBoxContainer/MiddlePanel" unique_id=1520493479]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -576.0
+offset_right = 576.0
+offset_bottom = 100.0
+grow_horizontal = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "Employee Manager"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="EmployManager/VBoxContainer/MiddlePanel" unique_id=215977184]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="Cards" type="HBoxContainer" parent="EmployManager/VBoxContainer/MiddlePanel/MarginContainer" unique_id=2088378262]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 50
+
+[node name="Employee_1" type="Panel" parent="EmployManager/VBoxContainer/MiddlePanel/MarginContainer/Cards" unique_id=1590505561]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5ih8u")
+
+[node name="Employee_2" type="Panel" parent="EmployManager/VBoxContainer/MiddlePanel/MarginContainer/Cards" unique_id=953987305]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5ih8u")
+
+[node name="Employee_3" type="Panel" parent="EmployManager/VBoxContainer/MiddlePanel/MarginContainer/Cards" unique_id=215138466]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5ih8u")
+
+[node name="BottomPanel" type="Panel" parent="EmployManager/VBoxContainer" unique_id=2101603716]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.11
+theme_override_styles/panel = SubResource("StyleBoxFlat_mt7af")
+
+[node name="TollManager" type="Control" parent="." unique_id=892558634]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="pressed" from="Panel/FirstScreen/VBoxContainer/HBoxContainer4/MarginContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="HomePage/VBoxContainer/PC_BG/MarginContainer/HBoxContainer/IconEontainer/Employee_Btn" to="." method="_on_employee_btn_pressed"]
+[connection signal="pressed" from="HomePage/VBoxContainer/PC_BG/MarginContainer/HBoxContainer/IconEontainer/Toll_Btn" to="." method="_on_toll_btn_pressed"]
