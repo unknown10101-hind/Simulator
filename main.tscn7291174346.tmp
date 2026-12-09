@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://osqn8vmss6nt"]
+
+[ext_resource type="Texture2D" uid="uid://bkby5naotcd3d" path="res://Assets/Road_Texture.jpg" id="2_7mycd"]
+[ext_resource type="PackedScene" uid="uid://ctdmh6bnsglpv" path="res://Scenes/player.tscn" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://b7y3376lo12hp" path="res://Script/SpawnVehicles.gd" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bio431c2v3elh" path="res://Scenes/TollBLock/empty_check_point.tscn" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://4bwxlwvejbc5" path="res://Scenes/TollBLock/EndPoint.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dl0s7iteju4wd" path="res://Scenes/TollBLock/Check_post.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://fnbdm06ua4p" path="res://Scenes/TollBLock/sealing.tscn" id="8_5vw27"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_h2yge"]
+sky_material = SubResource("ProceduralSkyMaterial_0xm2m")
+
+[sub_resource type="Environment" id="Environment_1bvp3"]
+background_mode = 2
+sky = SubResource("Sky_h2yge")
+ambient_light_sky_contribution = 0.5
+fog_light_energy = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roi8f"]
+albedo_color = Color(0.6872149, 0.68721503, 0.6872149, 1)
+albedo_texture = ExtResource("2_7mycd")
+uv1_scale = Vector3(30, 150, 30)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uvm4r"]
+material = SubResource("StandardMaterial3D_roi8f")
+size = Vector3(50, 0.1, 350)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_road"]
+size = Vector3(50, 0.1, 350)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5hkiq"]
+size = Vector3(50, 3.5, 1)
+
+[node name="main" type="Node3D" unique_id=501492264]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1599599270]
+environment = SubResource("Environment_1bvp3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2078723744]
+transform = Transform3D(0.9775162, 0.1258684, -0.1691723, 0.21000361, -0.6533887, 0.7273114, -0.018989742, -0.7464855, -0.66513085, 0, 0, 0)
+shadow_enabled = true
+shadow_normal_bias = 1.0
+shadow_reverse_cull_face = true
+shadow_opacity = 0.65
+
+[node name="Player" parent="." unique_id=1851175541 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.669815, 0.9692688, -36.843872)
+
+[node name="platform" type="Node3D" parent="." unique_id=1239636016]
+
+[node name="RoadMesh" type="MeshInstance3D" parent="platform" unique_id=1263358509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.810104, -0.5, 0)
+mesh = SubResource("BoxMesh_uvm4r")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="platform/RoadMesh" unique_id=1833855477]
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platform/RoadMesh/StaticBody3D" unique_id=1669643025]
+shape = SubResource("BoxShape3D_road")
+
+[node name="CheckPoint1" parent="platform" unique_id=1095228001 instance=ExtResource("5_lquwl")]
+
+[node name="MeshInstance3D" parent="platform/CheckPoint1" index="4" unique_id=423472661]
+surface_material_override/0 = null
+
+[node name="CheckPoint2" parent="platform" unique_id=1677671824 instance=ExtResource("5_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+
+[node name="MeshInstance3D" parent="platform/CheckPoint2" index="4" unique_id=423472661]
+surface_material_override/0 = null
+
+[node name="CheckPoint3" parent="platform" unique_id=1963646720 instance=ExtResource("5_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 0)
+
+[node name="MeshInstance3D" parent="platform/CheckPoint3" index="4" unique_id=423472661]
+surface_material_override/0 = null
+
+[node name="CheckPoint4" parent="platform" unique_id=1173723695 instance=ExtResource("5_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 0)
+
+[node name="MeshInstance3D" parent="platform/CheckPoint4" index="4" unique_id=423472661]
+surface_material_override/0 = null
+
+[node name="Check_Point" parent="platform" unique_id=403042436 instance=ExtResource("3_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, 0)
+
+[node name="EndPoint" parent="." unique_id=788699911 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.75, 1, 150)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1580795265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -83.26101)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1970799837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.847708, 1.4589195, 0)
+shape = SubResource("BoxShape3D_5hkiq")
+
+[node name="Sealing" parent="." unique_id=1373931801 instance=ExtResource("8_5vw27")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.276554, 10.3, -6)
+
+[node name="VehicleSpawner" type="Node3D" parent="." unique_id=1104000267]
+script = ExtResource("3_h2yge")
+
+[editable path="Player"]
+[editable path="platform/CheckPoint1"]
+[editable path="platform/CheckPoint1/Toll_Both/TollPC"]
+[editable path="platform/CheckPoint1/Toll_Both/TollPC/SubViewport/Control"]
+[editable path="platform/CheckPoint2"]
+[editable path="platform/CheckPoint2/Toll_Both/TollPC"]
+[editable path="platform/CheckPoint3"]
+[editable path="platform/CheckPoint3/Toll_Both/TollPC"]
+[editable path="platform/CheckPoint4"]
+[editable path="platform/CheckPoint4/Toll_Both/TollPC"]
