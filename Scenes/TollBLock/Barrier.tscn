@@ -1,9 +1,20 @@
 [gd_scene format=4 uid="uid://cf87thqq7rmac"]
 
+<<<<<<< HEAD
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2i4r1"]
 resource_name = "Barrier_Stripes_Tex"
 cull_mode = 2
 roughness = 0.9
+=======
+[ext_resource type="Texture2D" uid="uid://dxx3r8hxvybk6" path="res://Assets/toll_Texture/Berrior_Barrier_Stripe_Tex.png" id="1_lkdbf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2i4r1"]
+resource_name = "Barrier_Stripes_Tex"
+cull_mode = 2
+albedo_texture = ExtResource("1_lkdbf")
+roughness = 0.9
+texture_filter = 2
+>>>>>>> 60d23790fd2acd5b817a70840417b7869689ff90
 metadata/_gltf_primary_texture_coord = 1
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_0geh8"]
