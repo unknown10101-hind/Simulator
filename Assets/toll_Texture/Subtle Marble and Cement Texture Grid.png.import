@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxx3r8hxvybk6"
-path.s3tc="res://.godot/imported/Berrior_Barrier_Stripe_Tex.png-755937cba56dd66b297a65185ee789db.s3tc.ctex"
+uid="uid://d4jtx2x3gyn3u"
+path.s3tc="res://.godot/imported/Subtle Marble and Cement Texture Grid.png-35fa95fd180e14f18226ced05169eadb.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "1d483a082676566a5aca0e46956a6c10"
-}
 
 [deps]
 
-source_file="res://Assets/toll_Texture/Berrior_Barrier_Stripe_Tex.png"
-dest_files=["res://.godot/imported/Berrior_Barrier_Stripe_Tex.png-755937cba56dd66b297a65185ee789db.s3tc.ctex"]
+source_file="res://Assets/toll_Texture/Subtle Marble and Cement Texture Grid.png"
+dest_files=["res://.godot/imported/Subtle Marble and Cement Texture Grid.png-35fa95fd180e14f18226ced05169eadb.s3tc.ctex"]
 
 [params]
 
